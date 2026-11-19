@@ -8,16 +8,15 @@
      public Pedido(int id, String nomeCliente, double valor, StatusPedido status, Categoria categoria) {
          this.id = id;
          this.nomeCliente = nomeCliente;
-//         if(valor <= 0){
-//             return new ValorInvalidoException("Erro.");
-//         }
-//         else{
-//             this.valor = valor;
-//         }
+         if(valor<=0){
+             throw new ValorInvalidoException("O valor informado é inválido.");
+         }
          this.valor = valor;
          this.status = status;
          this.categoria = categoria;
      }
+
+     public Pedido(){}
 
      public int getId() {
          return id;
@@ -60,9 +59,14 @@
      }
 
      @Override
-     public void processarPedido(){
+     public void processarPedido() throws PedidoInvalidoException {
         if(this.status == StatusPedido.CANCELADO){
-
+            throw new PedidoInvalidoException("O pedido informado está cancelado, sendo assim, não podemos seguir com o processamento do seu pedido.");
+        }
+        else{
+            return;
         }
      }
+
+
  }

@@ -1,4 +1,4 @@
-public class PedidoInvalidoException extends RuntimeException {
+public class PedidoInvalidoException extends Exception {
     public PedidoInvalidoException(String mensagem) {
         super(mensagem);
     }
